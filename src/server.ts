@@ -126,8 +126,8 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
       description:
         "Contracts awarded by French public buyers, from the official essential procurement data (DECP, 2022 format, " +
         "published by the Ministry of the Economy). Filter by winning company, buyer, subject, CPV code, place, date " +
-        "and amount; newest first. Returns SIRETs (look names up with a company register tool), amount, duration, " +
-        "CPV, procedure and number of bids. " +
+        "and amount; newest first. Returns the buyer and winner SIRETs, amount, duration, CPV, procedure and number of " +
+        "bids. " +
         AMOUNT_NOTE,
       inputSchema: {
         ...awardFilters,
@@ -151,7 +151,8 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
       title: "Public contract award statistics",
       description:
         "Count and total amount of awarded French public contracts (DECP), grouped by winning company (main " +
-        "contractor SIRET), buyer, CPV code, procedure or year, with the same filters as search_awards, plus the median " +
+        "contractor SIRET), buyer, CPV code, procedure or year, filtered by winner, buyer, subject, CPV code, place, date " +
+        "and amount, plus the median " +
         "amount, which resists outliers. Answers " +
         "questions like 'who wins this buyer's IT contracts' or 'how much does this company win each year'. " +
         AMOUNT_NOTE,
