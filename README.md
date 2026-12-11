@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/SDK-E/mcp-marches-publics/actions/workflows/ci.yml/badge.svg)](https://github.com/SDK-E/mcp-marches-publics/actions/workflows/ci.yml)
 [![Live APIs](https://github.com/SDK-E/mcp-marches-publics/actions/workflows/live.yml/badge.svg)](https://github.com/SDK-E/mcp-marches-publics/actions/workflows/live.yml)
-[![npm](https://img.shields.io/npm/v/@sdk-e/mcp-marches-publics)](https://www.npmjs.com/package/@sdk-e/mcp-marches-publics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An [MCP](https://modelcontextprotocol.io) server that gives AI assistants (Claude, ChatGPT, Cursor, any MCP client) direct access to **French public procurement data**: open calls for tenders and the contracts that were awarded. No API key, no account: it reads two free official sources.
@@ -34,15 +33,15 @@ Example prompts:
 
 SDK Enterprises runs a public instance at **`https://mcp-marches.sdk.enterprises/mcp`** (Streamable HTTP, no sign-in). Add the URL wherever your client accepts a remote MCP server; in Claude, that is Settings, Connectors, "Add custom connector". See [PRIVACY.md](PRIVACY.md) for what it logs.
 
+In Claude Code:
+
+```bash
+claude mcp add --transport http marches-publics https://mcp-marches.sdk.enterprises/mcp
+```
+
 ### Run it yourself
 
 Requires Node.js 24 or later (the latest LTS is recommended).
-
-```bash
-npx -y @sdk-e/mcp-marches-publics
-```
-
-From source:
 
 ```bash
 git clone https://github.com/SDK-E/mcp-marches-publics.git
@@ -59,30 +58,33 @@ Add to `claude_desktop_config.json`:
 {
   "mcpServers": {
     "marches-publics": {
-      "command": "npx",
-      "args": ["-y", "@sdk-e/mcp-marches-publics"]
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-marches-publics/dist/index.js"]
     }
   }
 }
 ```
 
-From source, use `"command": "node"` and `"args": ["/absolute/path/to/mcp-marches-publics/dist/index.js"]`.
-
 ### Claude Code
 
 ```bash
-claude mcp add marches-publics -- npx -y @sdk-e/mcp-marches-publics
+claude mcp add marches-publics -- node /absolute/path/to/mcp-marches-publics/dist/index.js
 ```
+
+### From npm (coming soon)
+
+The npm package `@sdk-e/mcp-marches-publics` is not published yet. Once it is, `npx -y @sdk-e/mcp-marches-publics` will replace the `node /absolute/path/...` commands above.
 
 ### Host your own (Streamable HTTP)
 
-The server can run as a remote MCP server, for example behind a reverse proxy. It runs statelessly at `/mcp` and answers `GET /healthz`.
+The server can run as a remote MCP server, for example behind a reverse proxy, so that Claude, ChatGPT and other clients connect by URL. It runs statelessly at `/mcp` and answers `GET /healthz`. From the cloned repository:
 
 ```bash
-docker run -p 3000:3000 -e MCP_ALLOWED_HOSTS=mcp.example.com ghcr.io/sdk-e/mcp-marches-publics
+docker build -t mcp-marches-publics .
+docker run -p 3000:3000 -e MCP_ALLOWED_HOSTS=mcp.example.com mcp-marches-publics
 ```
 
-Without Docker: `MCP_TRANSPORT=http MCP_HTTP_HOST=0.0.0.0 MCP_ALLOWED_HOSTS=mcp.example.com npx -y @sdk-e/mcp-marches-publics`.
+Without Docker: `MCP_TRANSPORT=http MCP_HTTP_HOST=0.0.0.0 MCP_ALLOWED_HOSTS=mcp.example.com node dist/index.js`.
 
 ## Settings
 
