@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- README links the listing in Claude's connector directory.
 - Tool descriptions are self-contained: they no longer refer to other tools.
 
 ## [0.1.0] - 2026-12-11
