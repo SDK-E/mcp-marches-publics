@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SDK-E/mcp-marches-publics",
+  "title": "French public tenders (BOAMP and DECP)",
+  "description": "Search open French calls for tenders (BOAMP) and awarded public contracts (DECP). No API key.",
+  "repository": {
+    "url": "https://github.com/SDK-E/mcp-marches-publics",
+    "source": "github"
+  },
+  "websiteUrl": "https://sdk.enterprises",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@sdk-e/mcp-marches-publics",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-marches.sdk.enterprises/mcp"
+    }
+  ]
+}

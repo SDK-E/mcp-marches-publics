@@ -1,0 +1,26 @@
+name: Live APIs
+
+# The unit tests mock HTTP. This workflow calls the real BOAMP and DECP APIs
+# once a week, on demand, and on pull requests that touch the queries, so an
+# upstream change shows up quickly.
+on:
+  pull_request:
+    paths: ["src/**", "test/live/**"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run test:live
